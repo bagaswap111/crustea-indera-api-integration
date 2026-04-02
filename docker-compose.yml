@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  stream-data-proxy:
+    build: .
+    container_name: fastapi-stream-proxy
+    ports:
+      - "8000:8000"
+    environment:
+      - PARTNER_API_BASE_URL=https://2368913-api.inderaagri.id
+      - PARTNER_API_KEY=${PARTNER_API_KEY}
+      - HTTPX_TIMEOUT=45.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
