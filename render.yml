@@ -2,7 +2,7 @@ services:
   - type: web
     name: stream-data-proxy
     runtime: docker
-    repo: https://github.com/username/repo-name # Ganti dengan repo Anda
+    repo: https://github.com/bagaswap111/crustea-indera-api-integration/ # Ganti dengan repo Anda
     plan: free
     envVars:
       - key: PARTNER_API_KEY
